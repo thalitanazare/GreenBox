@@ -1357,7 +1357,13 @@ window.GB = {
 };
 
 // ---------------------------------------------------------------- desktop toolbar
-document.body.classList.add("native");  // same program look in the browser and in the desktop app
+const mobileViewport = window.matchMedia("(max-width: 960px)");
+function updateProgramLayout() {
+  document.body.classList.toggle("native", !!window.GB_NATIVE || !mobileViewport.matches);
+  requestAnimationFrame(() => $$(".step.active .js-plotly-plot").forEach((p) => Plotly.Plots.resize(p)));
+}
+updateProgramLayout();
+if (!window.GB_NATIVE) mobileViewport.addEventListener("change", updateProgramLayout);
 if (window.GB_NATIVE) {
   $$("button").forEach((b) => { if (/^Download /.test(b.textContent)) b.textContent = b.textContent.replace(/^Download /, "Save "); });
 }

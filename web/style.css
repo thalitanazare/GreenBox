@@ -397,3 +397,29 @@ body.native .statusbar .tb-guide::before { content: "Next: "; color: var(--on-da
 .file-format ul { padding-left: 1.2rem; margin: .4rem 0; }
 .file-format li { margin: .25rem 0; }
 .file-example { font: 15px/1.4 ui-monospace, Menlo, Consolas, monospace; background: var(--surface-2); padding: 8px 12px; margin: .4rem 0; display: inline-block; }
+
+/* Mobile browser layout (leave the native desktop application unchanged). */
+@media (max-width: 960px) {
+  body:not(.native) { font-size: 16px; }
+  body:not(.native) :is(.topbar, .steps, main, footer) { padding-left: 12px; padding-right: 12px; }
+  body:not(.native) :is(.card, .demo, .prose, .feature) { padding: 14px; }
+  body:not(.native) .hero { padding: 24px 16px; }
+  body:not(.native) .hero-art { display: none; }
+  body:not(.native) :is(.grid.two, .demo-head, .hero, .form.inline, .choice-cards) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body:not(.native) :is(.grid > *, .demo-head > *, .hero > *, .form > *, .row > *, .brand > div) { min-width: 0; }
+  body:not(.native) :is(.kpis, .stats, .cal-result) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  }
+  body:not(.native) :is(.row, .next, .file-list li) { flex-wrap: wrap; }
+  body:not(.native) :is(.btn, .status, .file-example, .table-wrap, .plot) { max-width: 100%; min-width: 0; }
+  body:not(.native) :is(main, .brand, .status, .file-example) { overflow-wrap: anywhere; }
+  body:not(.native) .steps button { flex: 0 0 auto; }
+  body:not(.native) .btn { white-space: normal; }
+  body:not(.native) .next .btn { flex: 1 1 auto; justify-content: center; }
+  body:not(.native) .slider-row input[type=range] { min-width: 0; }
+  body:not(.native) .plot { height: 300px; }
+  body:not(.native) .plot.tall { height: 340px; }
+  body:not(.native) .plot .modebar { max-width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; }
+}
